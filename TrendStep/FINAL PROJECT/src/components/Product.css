@@ -1,0 +1,282 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* ===== PAGE WRAPPER ===== */
+.product-page {
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  background-color: #222;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 50px;
+  z-index: 1000;
+}
+
+.nav-links a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* ===== SHOP HEADER ===== */
+.shop-header {
+  position: fixed;
+  top: 60px;  /* ⬅️ Moved up from 100px to 60px */
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: #fff;
+  border-bottom: 0px solid #ddd;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.shop-header h2 {
+  margin-bottom: 8px;
+}
+
+.categories {
+  display: flex;
+  gap: 10px;
+}
+
+.categories button {
+  padding: 6px 15px;
+  border-radius: 9px;
+  border: 2px solid #ccc;
+  background: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.categories button.active,
+.categories button:hover {
+  background: black;
+  color: white;
+  border-color: black;
+}
+
+/* ===== SCROLLABLE PRODUCT AREA ===== */
+.product-area {
+  position: absolute;
+  top: 150px; /* ⬅️ Reduced from 170px (moved up ~3 inches visually) */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 30px 50px;
+  background-color: #f8f8f8;
+  border: 2px solid #ccc;
+  z-index: 1;
+  scroll-behavior: smooth;
+}
+
+/* ===== SCROLLBAR STYLE ===== */
+.product-area::-webkit-scrollbar {
+  width: 12px;
+}
+.product-area::-webkit-scrollbar-track {
+  background: #eee;
+}
+.product-area::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 8px;
+}
+.product-area::-webkit-scrollbar-thumb:hover {
+  background-color: #555;
+}
+
+.product-area {
+  scrollbar-width: thin;
+  scrollbar-color: #888 #eee;
+}
+
+/* ===== PRODUCT GRID ===== */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  justify-items: center;
+  padding-bottom: 80px;
+}
+
+/* ===== PRODUCT CARD ===== */
+.product-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  padding: 12px;
+  max-width: 240px;
+  transition: transform 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.product-card p {
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.button-group {
+  display: flex;
+  gap: 8px;
+}
+
+.button-group button {
+  flex: 1;
+  background: black;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 0;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.button-group button:hover {
+  background: #333;
+}
+
+.payment-options,
+.online-options {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+
+.payment-options button,
+.online-options button {
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.payment-options button.active,
+.online-options button.active {
+  background-color: black;
+  color: white;
+  border-color: black;
+}
+
+.delivery-page-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 15px;
+  padding: 40px 20px;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #fafafa;
+  box-sizing: border-box;
+}
+
+.delivery-page-vertical input {
+  width: 320px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.delivery-page-vertical button {
+  background-color: #333;
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.delivery-page-vertical button:hover {
+  background-color: #555;
+}
+
+/* Prevent inner scrolls */
+body,
+html {
+  overflow-y: auto;
+}
+
+.review-btn-unique {
+  margin-top: 20px;
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(90deg, #ff7b00, #ff3c8c, #8a2be2);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 99, 132, 0.5);
+  transition: all 0.3s ease;
+}
+
+.review-btn-unique:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(255, 99, 132, 0.7);
+  background: linear-gradient(90deg, #ff3c8c, #8a2be2, #ff7b00);
+}
+
+
+/* Push down the "Shop Now" text and hero content */
+.hero {
+  margin-top: 120px; /* moves entire section ~2 inches lower */
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.hero h1,
+.hero h2,
+.hero p,
+.hero button {
+  position: relative;
+  top: 0;
+}
